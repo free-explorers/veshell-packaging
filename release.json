@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "name": "veshell",
-  "version": "0.2.9",
+  "version": "0.2.10",
   "prerelease": null,
   "channel": "beta",
-  "date": "2026-12-01T16:26:01Z",
-  "commit": "f9fdbea6944fce16fb94febd58e313e0f46f8bf6",
+  "date": "2026-12-03T18:12:07Z",
+  "commit": "a120c5c5693a572624424013549b4bbc433ca236",
   "maintainer": "Adrien Peslerbe <adrien@pesler.be>",
   "polkit_helper": "/usr/lib/polkit-1/polkit-agent-helper-1",
   "mirrors": {
     "source": "https://github.com/free-explorers/veshell/archive",
-    "inputs": "https://github.com/free-explorers/veshell-packaging/releases/download/packaging-inputs-v0.2.9"
+    "inputs": "https://github.com/free-explorers/veshell-packaging/releases/download/packaging-inputs-v0.2.10"
   },
   "flutter": {
     "version": "3.50.1",
@@ -63,7 +63,7 @@
       "sha256": "071b2acc0d31b1cb9ce0e1a29fd57b847fdd615ab928c6cf314ceb54442c00ec"
     },
     "pubcache": {
-      "sha256": "8e4440f302b99ca3a4bc2e8969158b963c926a6e1dde6f85d93bc0b4547fc6c4"
+      "sha256": "343ae8d570f942e81cc3e631dcbd8a7a3ed958ffc63ac904aa3a72ae0d21ff25"
     }
   }
 }
