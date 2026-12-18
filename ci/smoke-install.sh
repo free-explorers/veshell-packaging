@@ -189,6 +189,8 @@ for p in /usr/bin/veshell /usr/bin/veshell-session /usr/bin/veshell-session-stop
          /usr/lib/veshell/libapp.so /usr/lib/veshell/libflutter_engine.so \
          /usr/share/veshell/data/flutter_assets \
          /usr/share/wayland-sessions/veshell.desktop \
+         /usr/share/applications/veshell.browser.desktop \
+         /usr/share/applications/veshell.files.desktop \
          /usr/share/xdg-desktop-portal/portals/veshell.portal \
          /usr/lib/systemd/user/veshell.service \
          /etc/pam.d/veshell /etc/pam.d/veshell-fingerprint; do
