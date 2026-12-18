@@ -13,13 +13,14 @@ depends=(
   'libdisplay-info' 'wayland'
   'pipewire' 'libpulse'
   'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good'
+  'gtk4' 'webkitgtk-6.0'
   'dbus' 'upower' 'polkit' 'pam'
   'xorg-xwayland' 'xdg-desktop-portal' 'xdg-utils'
 )
 makedepends=(
   'rust' 'clang' 'cmake' 'ninja' 'pkgconf' 'git'
   'unzip' 'zstd' 'xz'
-  'gtk3' 'libpulse'
+  'gtk3' 'gtk4' 'webkitgtk-6.0' 'libpulse'
   'libinput' 'seatd' 'mesa' 'openssl' 'pam'
   'pipewire' 'gstreamer' 'gst-plugins-base-libs'
   'libxkbcommon' 'libdisplay-info' 'wayland' 'systemd-libs'

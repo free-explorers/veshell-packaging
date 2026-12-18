@@ -13,6 +13,8 @@ unzip
 zstd
 xz
 gtk3
+gtk4
+webkitgtk-6.0
 libpulse
 libinput
 seatd
