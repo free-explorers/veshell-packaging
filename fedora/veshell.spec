@@ -80,6 +80,8 @@ Requires:       pulseaudio-libs
 Requires:       gstreamer1
 Requires:       gstreamer1-plugins-base
 Requires:       gstreamer1-plugins-good
+Requires:       gtk4
+Requires:       webkitgtk6.0
 Requires:       dbus
 Requires:       upower
 Requires:       polkit
@@ -106,6 +108,8 @@ BuildRequires:  unzip
 BuildRequires:  zstd
 BuildRequires:  xz
 BuildRequires:  gtk3-devel
+BuildRequires:  gtk4-devel
+BuildRequires:  webkitgtk6.0-devel
 BuildRequires:  pulseaudio-libs-devel
 BuildRequires:  libinput-devel
 BuildRequires:  libseat-devel
