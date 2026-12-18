@@ -121,6 +121,8 @@ cp -a usr etc %{buildroot}/
 /usr/lib/veshell/
 /usr/share/veshell/
 /usr/share/wayland-sessions/veshell.desktop
+/usr/share/applications/veshell.browser.desktop
+/usr/share/applications/veshell.files.desktop
 /usr/share/xdg-desktop-portal/veshell-portals.conf
 /usr/share/xdg-desktop-portal/portals/veshell.portal
 %{_userunitdir}/veshell.service
@@ -131,6 +133,7 @@ cp -a usr etc %{buildroot}/
 %if 0%{?suse_version}
 # OBS rejects a package whose files land in directories that no package owns.
 %dir /usr/share/licenses/veshell
+%dir /usr/share/applications
 %dir /usr/share/wayland-sessions
 %dir /usr/share/xdg-desktop-portal
 %dir /usr/share/xdg-desktop-portal/portals

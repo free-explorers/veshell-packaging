@@ -166,6 +166,8 @@ bash %{SOURCE1} install
 %{_prefix}/lib/veshell/
 %{_datadir}/veshell/
 %{_datadir}/wayland-sessions/veshell.desktop
+%{_datadir}/applications/veshell.browser.desktop
+%{_datadir}/applications/veshell.files.desktop
 %{_datadir}/xdg-desktop-portal/veshell-portals.conf
 %{_datadir}/xdg-desktop-portal/portals/veshell.portal
 %{_userunitdir}/veshell.service
