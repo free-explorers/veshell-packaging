@@ -58,8 +58,16 @@ export PUB_CACHE_DIR="$inputs/pubcache"
 export VESHELL_SRC
 
 staging="$(mktemp -d)"
-cleanup() { rm -rf "$staging"; }
+cleanup() { rm -rf "$staging" "$staging.libdisplay-info"; }
 trap cleanup EXIT
+
+# See build-static-libdisplay-info.sh for why this one library is static.
+display_info="$staging.libdisplay-info"
+"$root/scripts/build-static-libdisplay-info.sh" "$display_info"
+export PKG_CONFIG_PATH="$display_info/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+# Other crates put /usr/lib first on the linker's search path, so the archive
+# must be asked for explicitly.
+export SYSTEM_DEPS_LIBDISPLAY_INFO_LINK=static
 
 export PREFIX=/usr
 
@@ -70,7 +78,14 @@ DESTDIR="$staging" bash "$helper" install
   printf 'error: payload is missing usr/bin/veshell\n' >&2
   exit 1
 }
+needed="$(readelf -d "$staging/usr/bin/veshell")"
+if grep -q 'libdisplay-info' <<<"$needed"; then
+  printf 'error: the payload links a shared libdisplay-info\n' >&2
+  exit 1
+fi
 install -Dm644 "$VESHELL_SRC/LICENSE" "$staging/usr/share/licenses/veshell/LICENSE"
+install -Dm644 "$display_info/share/licenses/libdisplay-info/LICENSE" \
+  "$staging/usr/share/veshell/licenses/libdisplay-info/LICENSE"
 
 mkdir -p "$out"
 # PAYLOAD_SUFFIX distinguishes per-distro payloads (default: the common one).

@@ -1,5 +1,6 @@
 # Packages required to build the Veshell payload on Arch (CI container).
-# Kept in sync with the makedepends/depends in templates/PKGBUILD.in.
+# Kept in sync with the makedepends/depends in templates/PKGBUILD.in, except for
+# libdisplay-info, which the payload links statically (meson and hwdata build it).
 base-devel
 git
 curl
@@ -25,7 +26,8 @@ pipewire
 gstreamer
 gst-plugins-base-libs
 libxkbcommon
-libdisplay-info
+meson
+hwdata
 wayland
 systemd-libs
 vulkan-icd-loader

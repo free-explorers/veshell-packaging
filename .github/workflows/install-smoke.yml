@@ -67,7 +67,7 @@ jobs:
           # smoke-tested directly. It is a build target on OBS and shares
           # Tumbleweed's glibc (2.44) and its exact soname set, so this leg
           # covers it.
-          # Leap 16.0 is the libdisplay-info.so.2 family, like Debian 13.
+          # Leap 16.0 uses the Debian 13 payload.
           # OBS names its build repository "16.0".
           - name: openSUSE Leap 16.0
             image: opensuse/leap:16.0

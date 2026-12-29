@@ -19,7 +19,7 @@ depends=(
   'fontconfig' 'ttf-roboto' 'noto-fonts' 'noto-fonts-cjk' 'noto-fonts-emoji'
   'libglvnd' 'mesa'
   'libinput' 'seatd' 'systemd-libs' 'libxkbcommon' 'libxkbcommon-x11'
-  'libdisplay-info' 'wayland'
+  'wayland'
   'pipewire' 'libpulse'
   'gst-plugins-base' 'gst-plugins-base-libs' 'gst-plugins-good'
   'gtk4' 'webkitgtk-6.0'

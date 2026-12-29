@@ -53,7 +53,7 @@ osc() { command osc --config "$OSC_CONFIG" "$@"; }
 upload=()
 if [[ "$format" == rpm || "$format" == all ]]; then
   # One spec per RPM repository: OBS selects <package>-<repository>.spec, which
-  # is how openSUSE Leap 16.0 gets the payload built against libdisplay-info.so.2
+  # is how openSUSE Leap 16.0 gets the payload built on Debian 13
   # while Tumbleweed and Slowroll get the common one.
   shopt -s nullglob
   specs=("$recipe_dir"/"$package"-*.spec)
@@ -88,7 +88,7 @@ shopt -u nullglob
 
 # Repositories that must exist on the project for the requested format(s).
 # Tumbleweed and Slowroll share one payload set. Leap 16.0's build repository
-# is named "16.0" and needs the payload built against libdisplay-info.so.2 (see
+# is named "16.0" and uses the payload built on Debian 13 (see
 # the release workflow's family map).
 # shellcheck disable=SC2206  # intentional word splitting
 repos=(${OBS_RPM_REPOS:-openSUSE_Tumbleweed openSUSE_Slowroll 16.0})
