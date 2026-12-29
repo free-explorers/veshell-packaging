@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # prebuilt-in-container-debian.sh - build the Debian payload inside debian:13.
 #
-# Debian 13 ships libdisplay-info.so.2 while Arch/Fedora/openSUSE/Ubuntu ship
-# .so.3, so the common payload cannot link Debian's copy. This builds a second
-# payload against Debian's own libraries for the Debian_13 OBS repository; the
+# This builds a second payload against Debian's own libraries for the Debian_13
+# and Leap 16.0 OBS repositories; the
 # OBS recipes select it with a per-repository veshell-bin-Debian_13.dsc.
 #
 # Invoked by .github/workflows/release.yml via:

@@ -262,20 +262,25 @@ OBS source files do not carry a file mode, so `build.script` restores the
 executable bit on `debian/rules` before `dpkg-buildpackage` runs.
 
 The payloads are chosen by **library family**, not by distribution. Debian 13 and
-openSUSE Leap 16.0 ship `libdisplay-info.so.2`; Arch, Fedora, openSUSE
-Tumbleweed/Slowroll and Ubuntu 26.04 ship `.so.3`. A single payload cannot link
-both, so the pipeline builds a second one in a Debian 13 container
+openSUSE Leap 16.0 use a second payload built in a Debian 13 container
 (`ci/prebuilt-in-container-debian.sh`), published as
 `veshell-<release>-debian13-x86_64.tar.zst`. Every other target uses the common
 Arch-built payload. (The payloads have the same glibc floor, 2.39, so the split
-is purely about the linked sonames.)
+was purely about the soname of libdisplay-info.)
+
+libdisplay-info changes its soname on every minor release, and distributions
+move at different times: Arch's switch to `.so.4` stopped the 0.3.0 payload from
+starting. Both payloads therefore link it statically
+(`scripts/build-static-libdisplay-info.sh`), and `build-prebuilt.sh` fails if the
+binary still needs the shared one. The source packages keep using the
+distribution's copy.
 
 OBS selects a recipe per repository — `veshell-<repository>.dsc` for DEB and
 `veshell-<repository>.spec` for RPM — so `Debian_13` and `openSUSE_Leap_16.0`
-point at the `.so.2` payload while the rest point at the common one. (Leap's
+point at the Debian 13 payload while the rest point at the common one. (Leap's
 OBS build repository is named `16.0`.) Prefer that
 mechanism over a new payload whenever a target joins an existing family. No
-distribution library is bundled.
+other distribution library is bundled.
 
 ### Installing from the OBS repositories
 

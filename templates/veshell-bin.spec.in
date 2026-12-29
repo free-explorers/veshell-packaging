@@ -71,7 +71,6 @@ Requires:       mesa-libgbm
 Requires:       libglvnd
 Requires:       libinput
 Requires:       libseat
-Requires:       libdisplay-info
 Requires:       libxkbcommon
 Requires:       systemd-libs
 Requires:       pipewire
