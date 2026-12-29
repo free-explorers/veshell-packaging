@@ -17,12 +17,12 @@
 # that blocker is documented in README.md. This spec is intended for
 # a COPR / self-hosted repository.
 
-%global commit 4dad3601e671df42b11cfe0f1d920243b9f63732
-%global shortcommit 4dad360
+%global commit 478508e686d5fda32a9ddba77da84c4f9ab87875
+%global shortcommit 478508e
 %global flutter_version 3.50.1
 %global engine_revision 4d35714800b9266b6693a58e1225ecd7e9e45ed7
 %global artifact_base https://storage.googleapis.com/flutter_infra_release/flutter/%{engine_revision}
-%global input_mirror https://github.com/free-explorers/veshell-packaging/releases/download/packaging-inputs-v0.3.0
+%global input_mirror https://github.com/free-explorers/veshell-packaging/releases/download/packaging-inputs-v0.3.1
 
 %global debug_package %{nil}
 
@@ -33,7 +33,7 @@
 %global _lto_cflags %{nil}
 
 Name:           veshell
-Version:        0.3.0
+Version:        0.3.1
 Release:        1%{?dist}
 Summary:        An innovative Not-Desktop environment for Linux built with Flutter and Rust
 License:        GPL-3.0-or-later
@@ -56,8 +56,8 @@ Source7:        linux-x64-profile_flutter-gtk.zip
 Source8:        linux-x64-release_flutter-gtk.zip
 # https://github.com/free-explorers/flutter-engine/releases/download/linux-engine-sdk-release-x86_64-4d35714800b9266b6693a58e1225ecd7e9e45ed7-veshell.2/linux-engine-sdk-release-x86_64-4d35714800b9266b6693a58e1225ecd7e9e45ed7-veshell.2.tar.gz
 Source9:        linux-engine-sdk-release-x86_64-%{engine_revision}.tar.gz
-Source10:       veshell-cargo-vendor-0.3.0.tar.zst
-Source11:       veshell-pubcache-0.3.0.tar.zst
+Source10:       veshell-cargo-vendor-0.3.1.tar.zst
+Source11:       veshell-pubcache-0.3.1.tar.zst
 
 # Runtime dependencies (fonts, DRM/GL, session bus, audio, capture, portals).
 Requires:       fontconfig
@@ -176,5 +176,5 @@ bash %{SOURCE1} install
 %config(noreplace) %{_sysconfdir}/pam.d/veshell-fingerprint
 
 %changelog
-* Fri Dec 18 2026 Adrien Peslerbe <adrien@pesler.be> - 0.3.0-1
-- Veshell 0.3.0 (beta).
+* Tue Dec 29 2026 Adrien Peslerbe <adrien@pesler.be> - 0.3.1-1
+- Veshell 0.3.1 (beta).
